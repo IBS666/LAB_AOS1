@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  # Base de données PostgreSQL (partagée par tous les services)
+  db:
+    image: postgres:15-alpine
+    container_name: inventory_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Ismail-sql21
+      POSTGRES_DB: tpDB
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inventory"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - inventory_network
+
+  # Service REST API (FastAPI)
+  rest_api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: inventory_rest_api
+    command: uvicorn rest.main:app --host 0.0.0.0 --port 8000 --reload
+    environment:
+      DATABASE_URL: postgresql://postgres:Ismail-sql21@localhost:5432/tpDB
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./rest:/app/rest  # Hot reload en dev
+    networks:
+      - inventory_network
+    restart: unless-stopped
+
+  # Service SOAP (Spyne)
+  soap_service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: inventory_soap_service
+    command: python -m soap.soap_service
+    environment:
+      DATABASE_URL: postgresql://postgres:Ismail-sql21@localhost:5432/tpDB
+    ports:
+      - "8001:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./soap:/app/soap
+    networks:
+      - inventory_network
+    restart: unless-stopped
+
+  
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  inventory_network:
+    driver: bridge

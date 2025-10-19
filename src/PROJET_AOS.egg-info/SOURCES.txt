@@ -1,0 +1,11 @@
+pyproject.toml
+setup.py
+src/PROJET_AOS.egg-info/PKG-INFO
+src/PROJET_AOS.egg-info/SOURCES.txt
+src/PROJET_AOS.egg-info/dependency_links.txt
+src/PROJET_AOS.egg-info/requires.txt
+src/PROJET_AOS.egg-info/top_level.txt
+src/monolithic/crud.py
+src/monolithic/database.py
+src/monolithic/gui.py
+src/monolithic/models.py

@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: PROJET-AOS
+Version: 0.1.0
+Requires-Python: <3.11,>=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: PyQt5
+Requires-Dist: sqlalchemy
+Requires-Dist: psycopg2-binary
+Requires-Dist: spyne
+Requires-Dist: lxml
+Requires-Dist: fastapi
+Requires-Dist: uvicorn
+Requires-Dist: pydantic
+Requires-Dist: pytest
+Provides-Extra: dev
+Requires-Dist: pytest>=8.4.1; extra == "dev"
+Requires-Dist: black>=25.1.0; extra == "dev"
