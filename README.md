@@ -194,32 +194,7 @@
 - ✅ Developer experience importante
 - 🟡 Transactions complexes (utiliser GraphQL ou gRPC)
 
-### 📊 Exemple Concret : Créer un Produit
 
-#### SOAP (Spyne)
-```xml
-<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" 
-                  xmlns:spy="product.service">
-   <soapenv:Body>
-      <spy:CreateProduct>
-         <spy:name>Laptop</spy:name>
-         <spy:quantity>10</spy:quantity>
-         <spy:price>1200.0</spy:price>
-      </spy:CreateProduct>
-   </soapenv:Body>
-</soapenv:Envelope>
-```
-**Taille:** ~350 caractères
-
-#### REST (FastAPI)
-```json
-{
-  "name": "Laptop",
-  "quantity": 10,
-  "price": 1200.0
-}
-```
-**Taille:** ~60 caractères (83% plus petit!)
 
 ### 🏆 Conclusion
 
